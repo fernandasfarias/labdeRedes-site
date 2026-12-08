@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual e Treinamento | NexoColeta Local (ESMira)</title>
+  <style>
+    :root {
+      --primary: #164e63;
+      --accent: #0284c7;
+      --secondary: #0f766e;
+      --bg: #f0f7f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --soft-bg: #f8fafc;
+      --highlight: #e0f2fe;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.65; }
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 65%, var(--secondary) 100%);
+      color: #fff;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2rem; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+    header p { max-width: 760px; margin: 0 auto; opacity: 0.96; font-size: 1.02rem; }
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      text-align: center;
+      box-shadow: 0 1px 4px rgba(22, 78, 99, 0.06);
+    }
+    nav a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 0.85rem;
+      font-size: 0.95rem;
+      display: inline-block;
+      padding: 0.2rem 0.4rem;
+    }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+    main { max-width: 980px; margin: 2rem auto; padding: 0 1.2rem; }
+    section {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1.9rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 2px 10px rgba(22, 78, 99, 0.06);
+      border-top: 4px solid var(--accent);
+    }
+    h2 {
+      color: var(--primary);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.1rem;
+      font-size: 1.38rem;
+    }
+    h3 { color: var(--accent); font-size: 1.08rem; margin-bottom: 0.45rem; }
+    p { margin-bottom: 0.8rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .card {
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--secondary);
+      border-radius: 8px;
+      padding: 1.2rem;
+      background: var(--soft-bg);
+    }
+    .callout {
+      background: var(--highlight);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.2rem;
+      border-radius: 6px;
+      margin: 1rem 0;
+      color: #0c4a6e;
+    }
+    ol, ul { padding-left: 1.45rem; margin-bottom: 0.8rem; }
+    li { margin-bottom: 0.55rem; }
+    code {
+      background: #e0f2fe;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--primary);
+      font-size: 0.9em;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      text-align: left;
+      font-size: 0.94rem;
+      vertical-align: top;
+    }
+    th { background: #e0f2fe; color: var(--primary); font-weight: 700; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>NexoColeta Local &mdash; Plataforma ESMira</h1>
+  <p>Portal de Capacita&ccedil;&atilde;o, Diferenciais Metodol&oacute;gicos, Passo a Passo Operacional e Documenta&ccedil;&atilde;o para Implantação Local</p>
+</header>
+
+<nav>
+  <a href="#visao-geral">O que &eacute; o ESMira</a>
+  <a href="#vs-forms">ESMira vs. Google Forms</a>
+  <a href="#criar-questionario">Criar Question&aacute;rio</a>
+  <a href="#como-responder">Como Responder</a>
+  <a href="#primeiros-passos">Primeiros Passos</a>
+  <a href="#requisitos">Requisitos Locais</a>
+</nav>
+
+<main>
+  <section id="visao-geral">
+    <h2>1. O que &eacute; o ESMira e para que serve?</h2>
+    <p>O <strong>ESMira</strong> (<em>Experience Sampling Method</em>) &eacute; uma plataforma de c&oacute;digo aberto e implanta&ccedil;&atilde;o local voltada para <strong>estudos longitudinais, coleta intensiva de dados no dia a dia (ESM / EMA / Ambulatory Assessment) e acompanhamento populacional ou cl&iacute;nico</strong>. Na implanta&ccedil;&atilde;o <strong>NexoColeta Local</strong>, o sistema &eacute; executado em servidor pr&oacute;prio na sala de pesquisa, sem depender de nuvens externas para o funcionamento cotidiano da equipe.</p>
+    <p>Em vez de pedir que o participante resuma como se sentiu ao longo de semanas em um &uacute;nico momento tardio, o ESMira permite registrar experi&ecirc;ncias, sintomas, h&aacute;bitos e contextos <strong>pr&oacute;ximos ao momento em que ocorrem</strong>, reduzindo vieses de mem&oacute;ria retrospectiva e aumentando a validade ecol&oacute;gica dos dados.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Soberania e Privacidade (LGPD)</h3>
+        <p>Os dados do estudo ficam hospedados no servidor local dedicado, sob controle da institui&ccedil;&atilde;o, com fluxo pensado para anonimato e seguran&ccedil;a &eacute;tica na pesquisa.</p>
+      </div>
+      <div class="card">
+        <h3>Coleta Longitudinal e Notifica&ccedil;&otilde;es</h3>
+        <p>Suporta question&aacute;rios repetidos ao longo do tempo, janelas de resposta e lembretes/notifica&ccedil;&otilde;es para acompanhar a ades&atilde;o dos participantes.</p>
+      </div>
+      <div class="card">
+        <h3>An&aacute;lise e Exporta&ccedil;&atilde;o</h3>
+        <p>Centraliza respostas com carimbo temporal e permite visualiza&ccedil;&atilde;o e exporta&ccedil;&atilde;o em <code>CSV</code> para an&aacute;lise estat&iacute;stica em R, Python, SPSS ou Excel.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="vs-forms">
+    <h2>2. Por que o ESMira se diferencia do Google Forms?</h2>
+    <p>Embora o <strong>Google Forms</strong> seja excelente para formul&aacute;rios pontuais, inscri&ccedil;&otilde;es ou enquetes simples na web, ele n&atilde;o foi desenhado para protocolos longitudinais intensivos com controle local de dados.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Crit&eacute;rio</th>
+          <th>ESMira (NexoColeta Local)</th>
+          <th>Google Forms</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Prop&oacute;sito principal</strong></td>
+          <td>Estudos longitudinais repetidos, acompanhamento di&aacute;rio/m&uacute;ltiplo ao longo do tempo e pesquisa cient&iacute;fica (ESM/EMA).</td>
+          <td>Formul&aacute;rios pontuais, cadastros, avalia&ccedil;&otilde;es &uacute;nicas e coleta web gen&eacute;rica.</td>
+        </tr>
+        <tr>
+          <td><strong>Onde os dados ficam</strong></td>
+          <td>Servidor local da institui&ccedil;&atilde;o (<code>SRV-ESMIRA-01</code>), com controle direto sobre armazenamento, backup e rede interna.</td>
+          <td>Infraestrutura de nuvem de terceiros (Google), sujeita a pol&iacute;ticas e servidores externos da plataforma.</td>
+        </tr>
+        <tr>
+          <td><strong>Din&acirc;mica temporal e lembretes</strong></td>
+          <td>Foco em ciclos, ondas de coleta e rotinas de acompanhamento de participantes em estudos longitudinais.</td>
+          <td>O respondente acessa quando abre o link; n&atilde;o &eacute; nativamente um motor de protocolo ESM com gest&atilde;o de ondas/participantes.</td>
+        </tr>
+        <tr>
+          <td><strong>Custo recorrente de uso</strong></td>
+          <td>Software de c&oacute;digo aberto sem licen&ccedil;a mensal por formul&aacute;rio ou usu&aacute;rio na implanta&ccedil;&atilde;o local.</td>
+          <td>Gratuito em contas padr&atilde;o, podendo exigir planos corporativos conforme a gest&atilde;o institucional.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <strong>Resumo pr&aacute;tico:</strong> Use o <strong>ESMira</strong> quando precisar de acompanhamento cont&iacute;nuo de participantes ao longo do tempo, governan&ccedil;a local dos dados e fluxo estruturado de pesquisa longitudinal.
+    </div>
+  </section>
+
+  <section id="criar-questionario">
+    <h2>3. Passo a Passo: Como Criar e Configurar um Question&aacute;rio</h2>
+    <p>A cria&ccedil;&atilde;o de um estudo e de seus instrumentos de coleta &eacute; feita pelo pesquisador gestor ou administrador no painel web do ESMira, sem necessidade de programa&ccedil;&atilde;o.</p>
+    <ol>
+      <li><strong>Acesse o painel administrativo:</strong> Abra o navegador e entre no endere&ccedil;o da plataforma (por exemplo, <code>http://172.16.20.10/?admin</code> na rede local ou <code>http://100.57.136.238/?admin</code> no ambiente de demonstra&ccedil;&atilde;o) com suas credenciais de gestor.</li>
+      <li><strong>Crie um novo estudo / projeto:</strong> Na &aacute;rea de estudos, inicie um novo projeto de pesquisa informando t&iacute;tulo, descri&ccedil;&atilde;o, per&iacute;odo/dura&ccedil;&atilde;o e informa&ccedil;&otilde;es &eacute;ticas ou de consentimento exigidas pelo protocolo.</li>
+      <li><strong>Monte o question&aacute;rio:</strong> Adicione as perguntas na ordem desejada (m&uacute;ltipla escolha, escalas, respostas curtas/num&eacute;ricas ou campos conforme o modelo do question&aacute;rio), mantendo textos claros e objetivos para n&atilde;o cansar o participante em coletas repetidas.</li>
+      <li><strong>Configure o agendamento e as regras de envio:</strong> Defina como e quando os question&aacute;rios ser&atilde;o disponibilizados ou disparados (por exemplo, aplica&ccedil;&atilde;o &uacute;nica, di&aacute;ria ou m&uacute;ltiplos momentos ao longo do dia/semana, conforme o desenho do estudo).</li>
+      <li><strong>Teste antes de publicar:</strong> Simule o preenchimento como participante para conferir a ordem das perguntas, tipos de campo e clareza das instru&ccedil;&otilde;es antes de liberar o estudo para a amostra real.</li>
+      <li><strong>Ative e acompanhe:</strong> Publique o estudo, acompanhe o andamento das respostas no painel e exporte os resultados em <code>CSV</code> quando necess&aacute;rio para an&aacute;lise.</li>
+    </ol>
+  </section>
+
+  <section id="como-responder">
+    <h2>4. Passo a Passo: Como Outras Pessoas Podem Responder</h2>
+    <p>O fluxo para quem participa do estudo e responde aos question&aacute;rios foi pensado para ser simples e alinhado &agrave;s regras de acesso e anonimato definidas pelo coordenador da pesquisa.</p>
+    <ol>
+      <li><strong>Receber o acesso ou convite do estudo:</strong> O participante recebe do pesquisador respons&aacute;vel as orienta&ccedil;&otilde;es de entrada no estudo, o endere&ccedil;o/ambiente de acesso (ou aplicativo/interface configurada para o projeto) e o c&oacute;digo ou credencial de participa&ccedil;&atilde;o, conforme o desenho da pesquisa.</li>
+      <li><strong>Ler as informa&ccedil;&otilde;es iniciais e consentimento:</strong> Ao entrar, o participante visualiza as orienta&ccedil;&otilde;es do estudo e confirma os termos de participa&ccedil;&atilde;o antes de iniciar o preenchimento.</li>
+      <li><strong>Responder aos question&aacute;rios nos momentos solicitados:</strong> Quando houver um question&aacute;rio dispon&iacute;vel ou notifica&ccedil;&atilde;o do protocolo, o participante responde diretamente s&agrave;s quest&otilde;es no dispositivo ou esta&ccedil;&atilde;o autorizada.</li>
+      <li><strong>Enviar e concluir:</strong> Ao final de cada question&aacute;rio, o participante confirma o envio para que as respostas sejam gravadas no servidor com registro de hor&aacute;rio e mantidas vinculadas ao protocolo sem expor dados desnecess&aacute;rios.</li>
+    </ol>
+    <div class="callout">
+      <strong>Dica para a equipe de pesquisa:</strong> Oriente os participantes sobre a import&acirc;ncia de responder pr&oacute;ximo ao hor&aacute;rio previsto no protocolo e de concluir o envio at&eacute; a tela final para que a resposta conste na base exportada.
+    </div>
+  </section>
+
+  <section id="primeiros-passos">
+    <h2>5. Primeiros Passos na Rede Local</h2>
+    <ol>
+      <li><strong>Conecte-se &agrave; rede da sala:</strong> Utilize uma esta&ccedil;&atilde;o cabeada ou conecte seu dispositivo &agrave; rede local autorizada.</li>
+      <li><strong>Abra o navegador:</strong> Acesse o endere&ccedil;o do servidor local (<code>http://172.16.20.10</code> / <code>http://172.16.20.10/?admin</code>) ou o endere&ccedil;o de demonstra&ccedil;&atilde;o (<code>http://100.57.136.238</code> / <code>http://100.57.136.238/?admin</code>).</li>
+      <li><strong>Entre com sua conta:</strong> Fa&ccedil;a login com o usu&aacute;rio e senha cadastrados para gest&atilde;o do estudo.</li>
+      <li><strong>Gerencie estudos e dados:</strong> Crie question&aacute;rios, acompanhe a participa&ccedil;&atilde;o e baixe os dados consolidados para an&aacute;lise.</li>
+    </ol>
+  </section>
+
+  <section id="requisitos">
+    <h2>6. Requisitos M&iacute;nimos de Infraestrutura Local</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Componente</th>
+          <th>Especifica&ccedil;&atilde;o M&iacute;nima</th>
+          <th>Fun&ccedil;&atilde;o na Opera&ccedil;&atilde;o</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Servidor Local</td>
+          <td>Processador Multi-Core (Xeon ou equivalente), 16 GB a 64 GB RAM, SSD em RAID 1</td>
+          <td>Hospedagem dedicada da aplica&ccedil;&atilde;o ESMira e armazenamento local dos dados</td>
+        </tr>
+        <tr>
+          <td>Rede Interna</td>
+          <td>Switch Gigabit Gerenci&aacute;vel + Firewall de Borda + APs (quando aplic&aacute;vel)</td>
+          <td>Segmenta&ccedil;&atilde;o de tr&aacute;fego, conectividade est&aacute;vel e prote&ccedil;&atilde;o da rede interna</td>
+        </tr>
+        <tr>
+          <td>Energia (UPS)</td>
+          <td>No-Break Senoidal (1500 VA a 3000 VA)</td>
+          <td>Continuidade operacional e prote&ccedil;&atilde;o contra quedas ou oscila&ccedil;&otilde;es de energia</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  NexoColeta Local &mdash; Documenta&ccedil;&atilde;o Operacional da Plataforma ESMira
+</footer>
+
+</body>
+</html>
